@@ -1,0 +1,125 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幣安註冊教學 - 使用推薦碼 AIXCRYPTO 享 20% 手續費折扣</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>加入幣安，開啟您的加密貨幣之旅</h1>
+        <p>使用推薦碼 <strong>AIXCRYPTO</strong> 享 20% 交易手續費折扣！</p>
+    </header>
+
+    <section id="introduction">
+        <h2>為什麼選擇幣安？</h2>
+        <p>幣安 (Binance) 是全球最大的加密貨幣交易所，擁有以下優勢：</p>
+        <ul>
+            <li><strong>高流動性</strong>：支援超過 350 種加密貨幣交易，交易量領先全球。</li>
+            <li><strong>低手續費</strong>：標準交易手續費僅 0.1%，使用推薦碼 <strong>AIXCRYPTO</strong> 可再享 20% 折扣。</li>
+            <li><strong>安全可靠</strong>：多層次安全措施，保障用戶資產安全。</li>
+            <li><strong>豐富功能</strong>：提供現貨、期貨、質押、理財等多樣化產品。</li>
+            <li><strong>全球合規</strong>：在多國取得數位資產服務提供者 (DASP) 執照，如法國、義大利等。</li>[](https://www.binance.com/cs/legal/licenses)
+        </ul>
+        <p>立即透過我們的<a href="https://accounts.binance.com/register?ref=AIXCRYPTO" target="_blank">推薦連結</a>註冊，享受獨家優惠！</p>
+    </section>
+
+    <section id="target-audience">
+        <h2>誰適合加入幣安？</h2>
+        <p>本網站專為以下族群設計，特別是：</p>
+        <ul>
+            <li><strong>台灣的加密貨幣新手</strong>：想進入加密貨幣市場但不知從何開始的初學者。</li>
+            <li><strong>尋求低成本交易的投資者</strong>：希望透過推薦碼降低交易成本的用戶。</li>
+            <li><strong>對區塊鏈技術感興趣者</strong>：想學習並參與加密貨幣生態的愛好者。</li>
+        </ul>
+    </section>
+
+    <section id="registration-guide">
+        <h2>幣安註冊教學：一步步完成開戶</h2>
+        <p>以下是詳細的註冊流程，簡單幾步即可完成！</p>
+        <ol>
+            <li>
+                <strong>前往註冊頁面</strong>：點擊<a href="https://accounts.binance.com/register?ref=AIXCRYPTO" target="_blank">此推薦連結</a>，進入幣安官方註冊頁面。
+                <img src="https://via.placeholder.com/600x300?text=Step+1:+Binance+Registration+Page" alt="幣安註冊頁面">
+            </li>
+            <li>
+                <strong>輸入基本資訊</strong>：輸入您的電子郵件或手機號碼，設定密碼（至少 8 位，包含大寫字母和數字）。在「推薦碼」欄輸入 <strong>AIXCRYPTO</strong>。
+                <img src="https://via.placeholder.com/600x300?text=Step+2:+Enter+Email+and+Referral+Code" alt="輸入推薦碼">
+            </li>
+            <li>
+                <strong>驗證帳戶</strong>：您將收到一封 6 位數驗證碼郵件或簡訊，輸入驗證碼完成註冊。
+                <img src="https://via.placeholder.com/600x300?text=Step+3:+Email+Verification" alt="驗證碼輸入">
+            </li>
+            <li>
+                <strong>完成 KYC 身份驗證</strong>：上傳身份證件（如身分證或護照）並進行人臉辨識，建議使用幣安 App 完成，攝影鏡頭更清晰。
+                <img src="https://via.placeholder.com/600x300?text=Step+4:+KYC+Verification" alt="KYC 身份驗證">
+            </li>
+            <li>
+                <strong>設定雙重驗證 (2FA)</strong>：啟用 Google 驗證器或手機簡訊驗證，提升帳戶安全性。
+                <img src="https://via.placeholder.com/600x300?text=Step+5:+2FA+Setup" alt="雙重驗證設定">
+            </li>
+        </ol>
+        <p>完成以上步驟後，您即可開始充值、交易，並享受推薦碼 <strong>AIXCRYPTO</strong> 帶來的 20% 手續費折扣！</p>
+    </section>
+
+    <section id="latest-promotions">
+        <h2>2025 年最新幣安註冊活動</h2>
+        <p>根據最新資訊，幣安目前提供以下註冊優惠（截至 2025 年 8 月）：</p>
+        <ul>
+            <li><strong>100 USDT 註冊獎勵</strong>：使用推薦碼 <strong>AIXCRYPTO</strong> 註冊並完成 KYC 驗證，可獲得 20 USDT；首次存款得 30 USDT；首次交易再得 50 USDT。</li>[](https://nftevening.com/binance-referral-code/)
+            <li><strong>20% 終身手續費折扣</strong>：透過推薦碼 <strong>AIXCRYPTO</strong> 註冊，永久享受交易手續費 20% 折扣。</li>
+            <li><strong>Binance Earn 活動</strong>：新用戶驗證後可參與 Binance Earn，最高享有 24% APR 的質押獎勵。</li>
+        </ul>
+        <p>立即<a href="https://accounts.binance.com/register?ref=AIXCRYPTO" target="_blank">註冊</a>，把握限時優惠！</p>
+    </section>
+
+    <section id="disclaimer">
+        <h2>免責聲明</h2>
+        <p>本網站僅提供資訊與教學示範，無任何投資建議或招攬開戶之意。加密貨幣交易具有高風險，可能導致資金損失，請謹慎評估並自行承擔風險。幣安在多國取得數位資產服務提供者 (DASP) 執照（如法國、義大利），但部分地區（如美國某些州）因監管限制無法提供服務，請確認您所在地區的合規性。</p>[](https://www.binance.com/cs/legal/licenses)[](https://support.binance.us/en/articles/9842808-acceptable-identity-documents-policy)
+    </section>
+
+    <footer>
+        <p>&copy; 2025 幣安推薦碼推廣網站 | 聯繫我們：<a href="mailto:aixcrypto100@gmail.com">aixcrypto100@gmail.com</a></p>
+    </footer>
+</body>
+</html>
